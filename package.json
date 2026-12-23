@@ -1,0 +1,25 @@
+{
+  "name": "backstep",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A time-travel debugger for JavaScript algorithms that runs in your browser",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node scripts/build.mjs --serve",
+    "build": "tsc && node scripts/build.mjs",
+    "test": "node --test 'test/*.test.ts'",
+    "check": "tsc && npm test"
+  },
+  "dependencies": {
+    "acorn": "^8.19.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

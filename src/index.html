@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Backstep: a time-travel debugger for JavaScript</title>
+<meta name="description" content="Paste some JavaScript, then drag through its whole run. See every variable, array and call at every moment, forwards and backwards.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><img src="icon.svg" alt="" width="22" height="22">Backstep</h1>
+  <label class="field"><span>Example</span> <select id="examples"></select></label>
+  <button id="share" type="button">Share</button>
+</header>
+<main>
+  <section id="left" aria-label="Program">
+    <div id="editor"></div>
+    <p id="problem" role="alert" hidden></p>
+    <div id="console" aria-label="Output"></div>
+  </section>
+  <section id="memory" aria-label="Memory" tabindex="0"></section>
+</main>
+<footer>
+  <div id="follow" hidden></div>
+  <div id="timeline" role="slider" tabindex="0" aria-label="Moment in the run" aria-valuemin="1"><canvas></canvas></div>
+  <div id="transport">
+    <div id="buttons"></div>
+    <label class="field"><span>Speed</span> <select id="speed"><option value="2">Slow</option><option value="6" selected>Normal</option><option value="24">Fast</option><option value="120">Very fast</option></select></label>
+    <p id="status"></p>
+    <p id="count"></p>
+    <a id="open" target="_blank" rel="noopener" hidden>Open in Backstep</a>
+  </div>
+</footer>
+<dialog id="sharing" aria-labelledby="sharing-title">
+  <form method="dialog">
+    <h2 id="sharing-title">Share this moment</h2>
+    <p>The link contains the whole program and the step you are on. Nothing is uploaded.</p>
+    <label>Link <input id="link" readonly></label>
+    <label>Embed in a page <input id="embed" readonly></label>
+    <menu><button type="button" id="copy-embed">Copy embed code</button><button type="button" id="copy-link" class="primary">Copy link</button><button>Close</button></menu>
+    <p id="copied" role="status"></p>
+  </form>
+</dialog>
+<script type="module" src="main.js"></script>
+</body>
+</html>
